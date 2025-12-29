@@ -1,13 +1,169 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+* {
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #202122;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
+
+.page {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  border-bottom: 1px solid #a2a9b1;
+  background: #fff;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.controls span {
+  font-size: 13px;
+  min-width: 42px;
+  text-align: center;
+}
+
+.controls button {
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  padding: 4px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #eaecf0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 260px;
+  gap: 28px;
+  padding: 20px;
+}
+
+.sidebar {
+  font-size: 13px;
+}
+
+.sidebar h4 {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  padding: 4px 0;
+  color: #0645ad;
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  text-decoration: underline;
+}
+
+.content {
+  max-width: 780px;
+  line-height: 1.75;
+}
+
+.content h1 {
+  font-size: 30px;
+  font-weight: 400;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #a2a9b1;
+}
+
+.content h2 {
+  font-size: 21px;
+  font-weight: 400;
+  margin: 28px 0 10px;
+  border-bottom: 1px solid #c8ccd1;
+}
+
+.content p {
+  margin-bottom: 14px;
+}
+
+.infobox {
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  font-size: 13px;
+}
+
+.infobox h4 {
+  margin: 0;
+  padding: 8px;
+  background: #eaecf0;
+  border-bottom: 1px solid #a2a9b1;
+}
+
+.infobox p {
+  margin: 8px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .sidebar {
+    order: -1;
+    border: 1px solid #a2a9b1;
+    background: #f8f9fa;
+    padding: 10px 12px;
+  }
+
+  .sidebar h4 {
+    font-size: 14px;
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .sidebar li {
+    padding: 0;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .content h1 {
+    font-size: 26px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
